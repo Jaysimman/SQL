@@ -21,3 +21,6 @@ ALTER TABLE Persons
 DROP COLUMN Phone
 
 SELECT * FROM Persons;
+
+-- Delete the Table persons from the database
+DROP TABLE Persons
