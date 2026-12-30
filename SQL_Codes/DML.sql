@@ -30,3 +30,42 @@ NULL,
 FROM customers;
 
 SELECT * FROM Persons;
+
+-- Update a values to the table customers
+
+SELECT * FROM customers;
+
+-- NOTE: IF YOU GAVE WITHOUT WHERE STATEMENT IT'LL UPDATE ENTIRE COLUMN AND YOUR DATA WILL BE MESS UP
+UPDATE customers
+set score = 0
+WHERE id = 8;
+
+
+-- Update the score of customer id 9 to 0 and update the country uk
+
+UPDATE customers
+SET score = 0, country = 'UK'
+WHERE id = 9;
+
+
+-- update the score null whose customer id is 6,9
+
+UPDATE customers
+SET score = NULL
+WHERE id = 6;
+
+UPDATE customers
+SET score = NULL
+WHERE id = 9;
+
+-- upadate all the customer with the null score to setting their score to 0
+
+UPDATE customers
+SET score = 0
+WHERE score IS NULL;
+
+-- upadate all the customer with the null country to setting their score to IND
+
+UPDATE customers
+SET country = 'IND'
+WHERE country IS NULL;
