@@ -9,3 +9,9 @@ CREATE TABLE Persons(
 );
 
 SELECT * FROM Persons;
+
+-- add a new coulmn "email" to the table persons
+ALTER TABLE Persons
+ADD email VARCHAR(50) NOT NULL
+
+SELECT * FROM Persons;
