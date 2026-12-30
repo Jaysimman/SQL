@@ -15,3 +15,9 @@ ALTER TABLE Persons
 ADD email VARCHAR(50) NOT NULL
 
 SELECT * FROM Persons;
+
+-- Remove the column Phone from the person table
+ALTER TABLE Persons
+DROP COLUMN Phone
+
+SELECT * FROM Persons;
