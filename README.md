@@ -1,7 +1,6 @@
 # SQL Course
 
 Welcome to the **Jaysimman's SQL** repository! 🚀  
-This course will cover everything I master SQL!
 I master SQL through youtube channel called *[Data with Baraa](https://www.youtube.com/@DataWithBaraa)*
 
 ---
