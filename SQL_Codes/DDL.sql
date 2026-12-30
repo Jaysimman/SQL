@@ -1,0 +1,11 @@
+-- create a new table called persons with columns: id, name, DOB, Phone
+
+CREATE TABLE Persons(
+	id INT NOT NULL,
+	Person_name VARCHAR(50) NOT NULL,
+	DOB DATE,
+	Phone VARCHAR(15) NOT NULL
+	CONSTRAINT pk_person PRIMARY KEY(id)
+);
+
+SELECT * FROM Persons;
