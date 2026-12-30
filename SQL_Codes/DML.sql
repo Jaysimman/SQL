@@ -69,3 +69,15 @@ WHERE score IS NULL;
 UPDATE customers
 SET country = 'IND'
 WHERE country IS NULL;
+
+-- Delete all customers with an id greater than 5
+-- NOTE: WITHOUT WHERE ALL ROWNS WILL BE DELETED
+
+DELETE customers WHERE id >5;
+
+-- Delete all data from table persons;
+DELETE FROM Persons;
+
+-- OR --
+
+TRUNCATE TABLE Persons;
