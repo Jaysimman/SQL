@@ -42,3 +42,134 @@ TYPES OF JOINS
 SELECT * FROM customers;
 
 SELECT * FROM orders;
+
+-- Get all customers along with their orders including those without orders;
+-- Orders of the table is important
+
+SELECT * 
+FROM
+customers c 
+LEFT JOIN orders o
+ON c.id = o.customer_id;
+
+-- Get all customers along with their orders including orders without matching without customers;
+-- Orders of the table is important
+
+SELECT 
+	o.order_id,
+	o.customer_id,
+	o.order_date,
+	c.first_name,
+	c.country
+FROM
+customers c
+RIGHT JOIN orders o
+ON  c.id = o.customer_id; 
+
+-- Get all cutomers and all orders even their is no match
+-- THE ORDER OF THE TABLE DOESN'T IMPORTANT
+
+SELECT 
+	*
+FROM
+customers c
+FULL JOIN orders o
+ON  c.id = o.customer_id; 
+
+-- LEFT ANTI JOIN
+-- Get all the customers who doesn't place any orders
+
+SELECT
+*
+FROM customers AS c
+LEFT JOIN orders AS o
+ON c.id = o.customer_id
+WHERE o.order_id IS NULL;
+
+-- RIGHT ANTI JOIN
+-- Get all the orders without matching customers
+
+SELECT
+*
+FROM customers AS c
+RIGHT JOIN orders AS o
+ON c.id = o.customer_id
+WHERE c.id IS NULL;
+
+-- Get all the orders without matching customers USING LEFT ANTI JOIN
+
+SELECT
+*
+FROM orders AS o 
+LEFT JOIN customers AS c
+ON c.id = o.customer_id
+WHERE c.id IS NULL;
+
+-- Find customers without orders and orders without customer USING FULL ANTI JOIN
+-- ORDER OF THE TABLE DOESN'T MATTER HERE
+ 
+SELECT
+*
+FROM customers AS c  
+FULL JOIN orders AS o
+ON c.id = o.customer_id
+WHERE 
+c.id IS NULL 
+OR
+o.customer_id IS NULL ;
+
+
+-- TASKS
+
+-- GET ALL CUSTOMERS ALONG WITH THE ORDERS, BUT ONLY FOR CUSTOMERS WHO HAVE PLACED AN ORDER
+-- WITHOUT USING INNER JOIN
+
+SELECT * FROM customers c
+FULL JOIN orders o
+ON c.id = o.customer_id
+WHERE NOT o.customer_id IS NULL 
+AND
+NOT c.id IS NULL;
+
+-- CROSS JOIN
+-- HERE ALL THE POSSIBLE COMBINATIONS ARE TRIED BY SQL WE HAVE 5 ROWS IN CUSTOMERS TABLE 4 ROWS IN ORDERS
+-- TABLE SO 5 X 4 = 20 IT COMBINES.
+-- Generate all possible combinations for customers and orders
+SELECT * FROM
+customers
+CROSS JOIN orders;
+
+-- MULTI JOIN
+/* Using salesDB, Retrive a list of all orders, along with the related customer, product and employee
+details
+For each orders display
+	- Order id,
+	- customer's name,
+	- product name,
+	- sales,
+	- product price,
+	- sales person name
+*/
+
+USE SalesDB;
+
+SELECT * FROM Sales.Customers
+SELECT * FROM Sales.Employees
+SELECT * FROM Sales.Orders
+SELECT * FROM Sales.OrdersArchive
+SELECT * FROM Sales.Products
+
+SELECT 
+	o.OrderID,
+	o.Sales,
+	c.FirstName AS Customer_name,
+	p.Product,
+	p.Price,
+	e.FirstName	AS Sales_Person_name
+FROM Sales.Orders AS o
+LEFT JOIN Sales.Customers AS c
+ON o.CustomerID = c.CustomerID
+LEFT JOIN Sales.Products AS p
+ON p.ProductID =o.ProductID
+LEFT JOIN Sales.Employees AS e
+ON e.EmployeeID = o.SalesPersonID;
