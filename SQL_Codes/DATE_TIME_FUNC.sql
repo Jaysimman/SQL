@@ -306,3 +306,43 @@ SELECT CAST(123 AS VARCHAR) AS [CASTED INT TO STR];
 CONVERT : ANY TYPE TO ANY TYPE      FORMAT ONLY DATE & TIME
  FROMAT : ANY TYPE TO ONLY STR      FORMAT DATE & TIME & NUMBERS
 */
+
+-- Date calculations DATEADD() & DATEDIFF()
+
+-- DATEADD(): Allow us to add or subract a specific time interval to/from a date
+-- syntax: DATEADD(part, interval, date)
+-- eg DATEADD(year, 2 , OrderDate)
+--    DATEADD(month, -4 , OrderDate)
+
+SELECT 
+    OrderID,
+    OrderDate,
+    DATEADD(YEAR,2,OrderDate) AS [2 Added YR],
+    DATEADD(MONTH,3,OrderDate) AS [3 Added MONTH],
+    DATEADD(DAY,-10,OrderDate) AS [10 Days SUBRACTED]
+FROM SalesDB.Sales.Orders
+
+-- DATEDIFF(): Shows diff b/w specific time interval to/from a date
+-- syntax: DATEDIFF(part, Start_Date, end_date)
+
+SELECT 
+    EmployeeID,
+    BirthDate,
+    DATEDIFF(YEAR,BirthDate,GETDATE()) AS AGE
+FROM SalesDB.Sales.Employees
+
+-- find the avg shipping duration in days for each month
+
+SELECT
+    MONTH(OrderDate) AS month,
+    AVG(DATEDIFF(DAY,OrderDate,ShipDate)) AS [AVG DAYS]
+FROM SalesDB.Sales.Orders
+GROUP BY MONTH(OrderDate);
+
+-- Find the number of days b/w each order and previos order
+
+SELECT
+    OrderDate,
+    LAG(OrderDate) OVER (ORDER BY OrderDate) AS PRE_ORD_DATE,
+    DATEDIFF(DAY,LAG(OrderDate) OVER (ORDER BY OrderDate), OrderDate) AS TOT_DIFF
+FROM SalesDB.Sales.Orders;
