@@ -346,3 +346,10 @@ SELECT
     LAG(OrderDate) OVER (ORDER BY OrderDate) AS PRE_ORD_DATE,
     DATEDIFF(DAY,LAG(OrderDate) OVER (ORDER BY OrderDate), OrderDate) AS TOT_DIFF
 FROM SalesDB.Sales.Orders;
+
+-- Validation : checks if a value is a valid date returns 1 if its valid o if its not valid.
+
+SELECT ISDATE('124') AS DATECHECK1;
+SELECT ISDATE('2027-02-01') AS DATECHECK2;
+SELECT ISDATE('2027') AS DATECHECK3;
+SELECT ISDATE('01-02-2027') AS DATECHECK1; -- IT RETURNS 0 CZ it accepts only std format
