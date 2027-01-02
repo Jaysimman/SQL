@@ -198,3 +198,111 @@ DAY MONTH YEAR DATEPART --> INT
 WHICH PART IS USING IS BEST : 'SEE OBSEDIAN'
 PATH: ' SQL/Pictoral_Notes/DATETIMEFUNC.excalidraw
 */
+
+/* 
+
+Format & Casting: Format, Convert, Cast.
+
+we have 3 formats 
+    1. YYYY-MM-dd  --> International standards (SQL server use this)
+    2. MM-dd-YYYY  --> USA standards
+    3. dd-MM-YYYY  --> European standards
+
+  FORMAT
+  2027-01-02
+    1. Format 
+        1. MM/dd/yy --> 01/02/27
+        2. MMM yyyy  --> JAN 2027
+    2. Convert
+        1. 6  --> 02 JAN 27
+        2. 112 -> 20270102
+  Number
+    1234567.89
+        1. Format : 1. N -> 1,234,567.89
+                    2. C -> $ 1,234,567.89
+                    3. P -> 1,234,567.00 %
+
+CASTING: Convert data types from one to another
+eg: 
+    string '123' to int 123
+    Date 2027-01-02 to string 2027-01-02
+    string 2027-01-02 to Date 2027-01-02
+
+ we can change it by using 2 functions called cast and convert function
+
+ FORMAT SYNTAX: 
+    FORMAT(value, format, [Culture]) the third one is optional
+    eg: 
+        FORMAT(OrderDate, 'dd/MM/yyyy')
+        FORMAT(OrderDate, 'dd/MM/yyyy', 'ja-JP')
+        FORMAT(1234.56, 'D', fr-FR)
+            if we not specify any cultural format it use 'default en-us'
+*/
+
+SELECT
+    OrderID,
+    OrderDate,
+    FORMAT(OrderDate, 'dd') dd,
+    FORMAT(OrderDate, 'ddd') dd,
+    FORMAT(OrderDate, 'dddd') dd,
+    FORMAT(OrderDate, 'MM') MM,
+    FORMAT(OrderDate, 'MMM') MMM,
+    FORMAT(OrderDate, 'MMMM') MMMM,
+    FORMAT(OrderDate, 'MM-dd-yyyy') USA_DAY,
+    FORMAT(OrderDate, 'dd-MM-yyyy') EU_DAY
+FROM SalesDB.Sales.Orders
+
+/* show creation time using the following format 
+Day wed Jan Q1 2025 12:34:56 PM */
+
+SELECT
+    OrderID,
+    CreationTime,
+    'Day ' + FORMAT(CreationTime, 'ddd MMM') + ' Q' + DATENAME(QUARTER, CreationTime) + FORMAT(CreationTime, ' yyyy hh:mm:ss tt')
+FROM SalesDB.Sales.Orders
+
+/*
+
+Formatting use case
+    1. Data Aggregations
+    2. Data standardization
+        We need take lot of data from CSV,API, otherDBs to store in our DB in a correct standard format.
+*/
+
+-- Data Aggregations
+
+SELECT
+FORMAT(CreationTime, 'MMM yyyy') as month_wise,
+COUNT(*) AS tot_mon
+FROM SalesDB.Sales.Orders
+GROUP BY FORMAT(CreationTime, 'MMM yyyy');
+
+
+-- Convert: Converts a date or time value to a different data type and formats the value
+-- syntax
+--      : CONVERT(data_type, value, [style])  default style is 0 and mentioning style is optional
+--          eg :CONVERT(int, '123')
+--              CONVERT(VARCHAR, OrderDate, 34) --> 34 is style
+
+SELECT CONVERT(INT, '123') AS [STRING TO INT CONVERTED VAL],
+CONVERT(DATE, '01-02-2027') AS [STRING TO DATE CONVERTED VAL],
+CreationTime,
+CONVERT(DATE, CreationTime) AS [DATETIME TO DATE CONVERTED VAL],
+CONVERT(VARCHAR, CreationTime, 32) AS [USA STD Style:32]
+FROM SalesDB.Sales.Orders;
+
+-- CAST : CONVERTS A VALUE TO A SPECIFIC DATA TYPE
+-- CAST SYNTAX: CAST(value AS Data_type)
+
+SELECT CAST('123' AS INT) AS [casted value];
+SELECT CAST('02-01-2027' AS DATE) AS [CASTED STR TO DATE];
+SELECT CAST('02-01-2027' AS DATETIME2) AS [CASTED STR TO DATETIME2];
+SELECT CAST(123 AS VARCHAR) AS [CASTED INT TO STR];
+
+/*
+------------- FORMAT VS CONVERT VS CAST------------------------
+                CASTING                 FORMATING
+   CAST : ANY TYPE TO ANY TYPE      NO FORMATING
+CONVERT : ANY TYPE TO ANY TYPE      FORMAT ONLY DATE & TIME
+ FROMAT : ANY TYPE TO ONLY STR      FORMAT DATE & TIME & NUMBERS
+*/
